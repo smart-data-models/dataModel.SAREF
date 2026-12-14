@@ -1,52 +1,134 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Sensor: 
-      $ref: "https://smart-data-models.github.io/dataModel.SAREF/Sensor/model.yaml#/Sensor"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.SAREF/Sensor/swagger.yaml
 info:
-  description:  |
-    A device that detects and responds to events or changes in the physical environment such as light, motion, or temperature changes. Further, a device of category saref:Sensor that performs a saref:SensingFunction.
   title: Sensor
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Sensor
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SAREF/Sensor/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SAREF/Sensor/examples/example-normalized.jsonld"
+  description: A device that detects and responds to events or changes in the physical environment such as light, motion, or temperature changes. Further, a device of category saref:Sensor that performs a saref:SensingFunction.
+  version: 0.0.1
+externalDocs:
+  description: Sensor data model
+  url: https://github.com/smart-data-models/dataModel.SAREF/tree/master/Sensor
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSensorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Sensor
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Sensor'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SAREF/Sensor/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Sensor:b9cd8f11-8d0f-4fa1-b1d9-627572e9d67a
+                    type: Sensor
+                    hasSensingRange: 0.19880952263281826
+                    hasSensorType: Occupancy
+                    hasManufacturer: Sensor Company Inc.
+                    hasModel: Sensor 0.1.2
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:0eead0dd-78fa-4072-b9ec-5fe95d2cb755
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:a7575198-623d-48b3-afd6-6d1a65972cc4
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:0ad39b84-1b82-4fec-ae7d-3139d0402025
+                    - urn:ngsi-ld:System:261f46f5-546f-4c07-a553-a423e8e80e31
+                    - urn:ngsi-ld:System:2c77915b-4b1f-49af-9f05-12611c0fec4b
+                    dateCreated: '2023-01-25T18:39:06Z'
+                    dateModified: '2023-01-26T12:07:34Z'
+                    source: Import
+                    name: Sensor
+                    alternateName: Sensor type 2
+                    description: Sensor of limited Sensor types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SAREF/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SAREF/Sensor/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Sensor:51d66982-bef7-4ccb-a9cd-80a338348d78
+                    type: Sensor
+                    hasSensingRange:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T00:40:11Z'
+                      value: 0.7330213275090168
+                    hasSensorType:
+                      type: Property
+                      value: Occupancy
+                    hasManufacturer:
+                      type: Property
+                      value: Sensor Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Sensor 0.1.2
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:9f857ae8-7285-445c-b78c-4b021935d531
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:1c143596-fb89-40b1-b575-2583c693644e
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:aedbd727-63dd-4ca0-893c-515b3fde97dc
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:7142065b-7971-4cc6-9e24-32ab9126bb5d
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:64eb8dc8-bf25-4773-bfc2-59464c0b018c
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T07:13:43Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T13:51:53Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Sensor
+                    alternateName:
+                      type: Property
+                      value: Sensor type 2
+                    description:
+                      type: Property
+                      value: Sensor of limited Sensor types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.SAREF/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Sensor:
+      $ref: https://smart-data-models.github.io/dataModel.SAREF/Sensor/model.yaml#/Sensor

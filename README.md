@@ -18,3 +18,9 @@ The following entity types are available:
 You can raise an [issue](https://github.com/smart-data-models/dataModel.SAREF/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.SAREF/pulls) on existing data models
 
 content to be shown after the regular contents of the subject README.md
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
